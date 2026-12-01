@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Kristel Alejandra ❤️</title>
+<style>
+:root{--rose:#e85d83;--deep:#8d3156;--cream:#fff8f7;--ink:#54283d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fff2f5,#fffaf2 55%,#ffe5ed);min-height:100vh;overflow-x:hidden}
+main{width:min(920px,92%);margin:auto;padding:34px 0 60px}
+.hero{text-align:center;padding:62px 20px 42px;position:relative}
+.eyebrow{font:600 12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--rose)}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.02;margin:18px 0;color:var(--deep);font-weight:500}
+.subtitle{font-size:clamp(17px,3vw,21px);line-height:1.6;max-width:620px;margin:0 auto;color:#81516a}
+.heart{font-size:32px;color:var(--rose);margin:20px 0}
+.panel{background:rgba(255,255,255,.78);border:1px solid #f7d5df;border-radius:26px;padding:clamp(24px,5vw,46px);box-shadow:0 18px 50px rgba(141,49,86,.09);margin:22px 0}
+h2{text-align:center;font-size:30px;font-weight:500;color:var(--deep);margin:0 0 22px}
+.letter{font-size:18px;line-height:1.9;white-space:pre-line}
+.signature{text-align:right;color:var(--deep);font-style:italic;font-size:21px;margin-top:24px}
+button{display:block;margin:28px auto 0;border:0;border-radius:999px;padding:14px 25px;background:var(--rose);color:white;font-size:15px;cursor:pointer;box-shadow:0 8px 20px #e85d8344}
+button:hover{background:var(--deep)}
+.hidden{display:none}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.photo{min-height:180px;border:2px dashed #eab4c5;border-radius:18px;display:grid;place-items:center;text-align:center;padding:15px;color:#9a6077;background:#fff8fa;position:relative;overflow:hidden;font:14px Arial,sans-serif}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo span{z-index:1;background:#fff8fae8;padding:8px 12px;border-radius:12px}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2;width:100%}
+footer{text-align:center;color:#98647a;font:13px Arial,sans-serif;padding:25px 10px}
+.floating{position:fixed;bottom:-30px;color:#e77b9a;opacity:.35;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:560px){.gallery{grid-template-columns:1fr}.photo{min-height:210px}.hero{padding-top:45px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="eyebrow">3 de diciembre · un día especial</div>
+    <div class="heart">♡</div>
+    <h1>Feliz cumpleaños,<br>Kristel Alejandra</h1>
+    <p class="subtitle">Hoy celebramos tu vida, tu sonrisa y la hermosa persona que eres. Que este nuevo año te regale motivos para sonreír y sueños por cumplir.</p>
+    <div class="heart">🌷</div>
+  </section>
+
+  <section class="panel">
+    <h2>Unas palabras para ti</h2>
+    <div class="letter">Mi hermosa Kristel Alejandra:
+
+Hoy es un día muy especial, porque un 3 de diciembre llegó al mundo una persona que significa muchísimo para mí.
+
+Quiero desearte un cumpleaños lleno de alegría, tranquilidad y momentos bonitos. Ojalá la vida te sorprenda con cosas maravillosas, que nunca te falten razones para sonreír y que cada sueño que guardas en tu corazón encuentre su camino.
+
+Gracias por ser tú, por tu forma de ser y por cada pequeño momento que hemos compartido. Quiero que nunca olvides lo valiosa que eres y lo mucho que mereces ser feliz.
+
+Deseo acompañarte, apoyarte y verte cumplir cada una de tus metas, siempre respetando tus tiempos y celebrando cada paso que des. Que Dios te cuide, te guíe y te regale mucha salud y amor.
+
+Hoy y siempre, deseo lo mejor para ti. Feliz cumpleaños, mi niña hermosa. ❤️</div>
+    <div class="signature">Con muchísimo cariño ❤️</div>
+    <button id="reveal" type="button">Tengo algo más que decirte 💌</button>
+    <p id="extra" class="hidden letter" style="text-align:center;margin-top:25px">No necesitas un día especial para recordar lo importante que eres, pero hoy quiero aprovechar para celebrarte aún más. ¡Feliz cumpleaños, Kristel! 🌹</p>
+  </section>
+
+  <section class="panel">
+    <h2>Nuestros recuerdos 📸</h2>
+    <p style="text-align:center;line-height:1.6;color:#81516a">Puedes tocar cada espacio para agregar una fotografía desde tu teléfono.</p>
+    <div class="gallery">
+      <label class="photo"><span>Agregar una foto especial</span><input type="file" accept="image/*" aria-label="Agregar primera fotografía" /></label>
+      <label class="photo"><span>Otro recuerdo bonito</span><input type="file" accept="image/*" aria-label="Agregar segunda fotografía" /></label>
+    </div>
+  </section>
+  <footer>Hecho especialmente para Kristel Alejandra · 03.12.2026 ❤️</footer>
+</main>
+<script>
+document.getElementById('reveal').addEventListener('click',function(){
+ const extra=document.getElementById('extra');
+ extra.classList.toggle('hidden');
+ this.textContent=extra.classList.contains('hidden')?'Tengo algo más que decirte 💌':'Cerrar mensajito ❤️';
+});
+document.querySelectorAll('.photo input').forEach(input=>{
+ input.addEventListener('change',()=>{
+  const file=input.files && input.files[0];
+  if(!file)return;
+  const label=input.parentElement;
+  let img=label.querySelector('img');
+  if(!img){img=document.createElement('img');label.appendChild(img);}
+  img.src=URL.createObjectURL(file);
+  label.querySelector('span').textContent='Recuerdo agregado ❤️';
+ });
+});
+for(let i=0;i<14;i++){
+ const el=document.createElement('div');el.className='floating';el.textContent='♥';
+ el.style.left=(Math.random()*100)+'vw';
+ el.style.animationDuration=(9+Math.random()*9)+'s';
+ el.style.animationDelay=(-Math.random()*16)+'s';
+ el.style.fontSize=(13+Math.random()*19)+'px';
+ document.body.appendChild(el);
+}
+</script>
+</body>
+</html>
