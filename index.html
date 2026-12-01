@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -21,16 +22,20 @@ h2{text-align:center;font-size:30px;font-weight:500;color:var(--deep);margin:0 0
 button{display:block;margin:26px auto 0;border:0;border-radius:999px;padding:14px 25px;background:var(--rose);color:white;font-size:15px;cursor:pointer;box-shadow:0 8px 20px #e85d8344}
 button:hover{background:var(--deep)}
 .hidden{display:none}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.photo{min-height:210px;border:2px dashed #eab4c5;border-radius:18px;display:grid;place-items:center;text-align:center;padding:15px;color:#9a6077;background:#fff8fa;position:relative;overflow:hidden;font:14px Arial,sans-serif}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo span{z-index:1;background:#fff8fae8;padding:9px 13px;border-radius:12px}
-.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2;width:100%;height:100%}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.memory{position:relative;overflow:hidden;border-radius:20px;border:2px solid #f2b6ca;background:#fff0f5;box-shadow:0 10px 25px #8d315622}
+.memory img{display:block;width:100%;height:340px;object-fit:cover}
+.memory-symbol{position:absolute;bottom:12px;right:12px;background:#fffaf0eF;color:var(--deep);padding:9px 16px;border-radius:30px;font-size:25px;box-shadow:0 3px 12px #0002}
+.memory-caption{text-align:center;padding:12px;color:var(--deep);font-size:16px}
 .note{font:13px/1.6 Arial,sans-serif;text-align:center;color:#98647a;margin-top:16px}
 footer{text-align:center;color:#98647a;font:13px Arial,sans-serif;padding:25px 10px}
 .floating{position:fixed;bottom:-30px;color:#e77b9a;opacity:.35;animation:rise linear infinite;pointer-events:none}
 @keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-@media(max-width:560px){.gallery{grid-template-columns:1fr}.hero{padding-top:45px}}
+@media(max-width:560px){
+.gallery{grid-template-columns:1fr}
+.memory img{height:380px}
+.hero{padding-top:45px}
+}
 </style>
 </head>
 <body>
@@ -48,13 +53,9 @@ footer{text-align:center;color:#98647a;font:13px Arial,sans-serif;padding:25px 1
     <div class="letter">Mi hermosa Kristel Alejandra:
 
 Hoy quiero desearte de todo corazón que pases un muy, muy lindo día. Que disfrutes cada momento, que sonrías muchísimo y que estés rodeada de cariño, porque te mereces todas las cosas bonitas de este mundo.
-
 Hoy cumple años una mujercita muy especial, una persona que ocupa un lugar enorme en mi corazón. Quiero que nunca olvides lo valiosa, maravillosa y única que eres. Ojalá este nuevo año de vida venga lleno de salud, alegrías, sueños cumplidos y momentos que te hagan inmensamente feliz.
-
 Mi blanquita hermosa, quiero que sepas que te amo demasiado. Gracias por existir, por tu forma de ser y por cada instante bonito que hemos compartido. Me hace feliz poder celebrar tu vida y desearte lo mejor. Siempre voy a querer verte crecer, cumplir tus metas y alcanzar todo aquello que tu corazón desea.
-
 Que Dios te cuide en cada paso, te acompañe siempre y llene tu camino de bendiciones. Nunca dejes de creer en ti ni de perseguir tus sueños. Hoy celébrate mucho, disfruta tu día y recuerda que eres una mujercita muy especial.
-
 Feliz cumpleaños, mi niña hermosa. Te amo muchísimo, mi blanquita. ❤️</div>
     <div class="signature">Con todo mi amor ❤️</div>
     <button id="reveal" type="button">Tengo algo más que decirte 💌</button>
@@ -63,56 +64,39 @@ Feliz cumpleaños, mi niña hermosa. Te amo muchísimo, mi blanquita. ❤️</di
 
   <section class="panel">
     <h2>Nuestros recuerdos 📸</h2>
-    <p style="text-align:center;line-height:1.6;color:#81516a">Agrega aquí dos fotografías especiales. Se guardarán en este navegador para que no desaparezcan al actualizar la página.</p>
+    <p style="text-align:center;line-height:1.6;color:#81516a">Dos recuerdos especiales que guardaré siempre en mi corazón. ❤️</p>
+
     <div class="gallery">
-      <label class="photo" data-photo="one"><span>Agregar una foto especial ❤️<br><small>Toca para elegir</small></span><input type="file" accept="image/*" aria-label="Agregar primera fotografía" /></label>
-      <label class="photo" data-photo="two"><span>Otro recuerdo bonito 🌷<br><small>Toca para elegir</small></span><input type="file" accept="image/*" aria-label="Agregar segunda fotografía" /></label>
+      <div class="memory">
+        <img src="1775963458778.jpg" alt="Nuestro primer recuerdo">
+        <div class="memory-symbol">∞ ❤️</div>
+        <div class="memory-caption">Un recuerdo especial 💕</div>
+      </div>
+
+      <div class="memory">
+        <img src="file_00000000f9c8820e81360048e9916618.png" alt="Otro recuerdo bonito">
+        <div class="memory-symbol">∞ ❤️</div>
+        <div class="memory-caption">Por muchos momentos bonitos 🌷</div>
+      </div>
     </div>
-    <p class="note">Importante: las fotos guardadas aquí quedan en este teléfono/navegador. Para que Kristel también las vea desde su teléfono, hay que subir las imágenes al repositorio de GitHub junto con esta página.</p>
-    <button id="clearPhotos" type="button">Quitar las fotos guardadas</button>
+
+    <p class="note">Cada recuerdo tiene un lugar especial en mi corazón. ∞❤️</p>
   </section>
+
   <footer>Hecho especialmente para Kristel Alejandra · 03.12.2026 ❤️</footer>
 </main>
+
 <script>
 document.getElementById('reveal').addEventListener('click',function(){
  const extra=document.getElementById('extra');
  extra.classList.toggle('hidden');
  this.textContent=extra.classList.contains('hidden')?'Tengo algo más que decirte 💌':'Cerrar mensajito ❤️';
 });
-const photoInputs=document.querySelectorAll('.photo input');
-function showPhoto(label,data){
- let img=label.querySelector('img');
- if(!img){img=document.createElement('img');label.appendChild(img);}
- img.src=data;
- label.querySelector('span').innerHTML='Recuerdo guardado ❤️<br><small>Toca para cambiar</small>';
-}
-photoInputs.forEach(input=>{
- const label=input.parentElement;
- const key='kristel-photo-'+label.dataset.photo;
- try{const saved=localStorage.getItem(key);if(saved)showPhoto(label,saved);}catch(e){}
- input.addEventListener('change',()=>{
-  const file=input.files && input.files[0];
-  if(!file)return;
-  if(file.size>2*1024*1024){alert('Elige una foto de menos de 2 MB para poder guardarla en el navegador.');input.value='';return;}
-  const reader=new FileReader();
-  reader.onload=()=>{
-   try{localStorage.setItem(key,reader.result);showPhoto(label,reader.result);}
-   catch(e){alert('No hay espacio suficiente en el navegador. Prueba con una foto más pequeña.');}
-  };
-  reader.readAsDataURL(file);
- });
-});
-document.getElementById('clearPhotos').addEventListener('click',()=>{
- photoInputs.forEach(input=>{
-  const label=input.parentElement;
-  try{localStorage.removeItem('kristel-photo-'+label.dataset.photo);}catch(e){}
-  const img=label.querySelector('img');if(img)img.remove();
-  label.querySelector('span').innerHTML=(label.dataset.photo==='one'?'Agregar una foto especial ❤️':'Otro recuerdo bonito 🌷')+'<br><small>Toca para elegir</small>';
-  input.value='';
- });
-});
+
 for(let i=0;i<14;i++){
- const el=document.createElement('div');el.className='floating';el.textContent='♥';
+ const el=document.createElement('div');
+ el.className='floating';
+ el.textContent='♥';
  el.style.left=(Math.random()*100)+'vw';
  el.style.animationDuration=(9+Math.random()*9)+'s';
  el.style.animationDelay=(-Math.random()*16)+'s';
